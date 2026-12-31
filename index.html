@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050817"><title>HAPPY NEW YEAR 2027</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Georgia,serif}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 110%,#28375d 0,#101a36 45%,#040714 100%);color:#f9efd9;overflow-x:hidden}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.skyglow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,#4d477333,transparent 60%),radial-gradient(ellipse at 10% 85%,#e9a95c12,transparent 40%)}
+main{position:relative;z-index:1;min-height:100svh;width:min(92%,560px);margin:auto;padding:34px 0 38px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.kicker{font:10px Arial,sans-serif;letter-spacing:5px;color:#e8c98e;text-transform:uppercase}
+h1{font-size:clamp(48px,13vw,78px);line-height:.9;font-weight:normal;letter-spacing:1px;margin:20px 0 12px;color:#fff2d5;text-shadow:0 0 25px #f5d59a66}
+.year{font:12px Arial,sans-serif;letter-spacing:6px;color:#d7bd91}
+.intro{max-width:380px;line-height:1.8;color:#d8d7e5;font-size:15px;margin:23px auto 28px}
+.paper{width:100%;min-height:275px;padding:34px 28px 28px;position:relative;text-align:left;color:#403548;background:linear-gradient(135deg,#fffdf5 0%,#f5ead5 100%);box-shadow:0 24px 70px #0009,0 0 0 1px #e8d3a8;border-radius:3px;clip-path:polygon(0 0,100% 0,100% 97%,97% 100%,0 100%)}
+.paper:before{content:"";position:absolute;inset:12px;border:1px solid #d9c7a5;pointer-events:none}
+.paper:after{content:"✦";position:absolute;top:20px;right:24px;color:#b28a4d;font-size:17px}
+.label{font:10px Arial,sans-serif;letter-spacing:2.5px;color:#9c794d;text-transform:uppercase;margin-bottom:20px;position:relative}
+.paper h2{font-size:clamp(27px,7vw,36px);font-weight:normal;margin:0 0 17px;line-height:1.15;position:relative}
+.paper p{font-size:16px;line-height:1.85;white-space:pre-line;margin:0;position:relative}
+.nav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:23px}
+button{border:1px solid #d9bd83;background:#ffffff12;color:#fff0d0;border-radius:28px;padding:13px 22px;font:600 11px Arial,sans-serif;letter-spacing:1.5px;cursor:pointer;transition:.2s}
+button.primary{background:linear-gradient(135deg,#f1d59d,#b88d50);color:#1c1a2b;border:0;box-shadow:0 7px 25px #d9ae6b40}
+button:disabled{opacity:.3;cursor:default}button:not(:disabled):active{transform:scale(.96)}
+.count{font:10px Arial,sans-serif;letter-spacing:3px;color:#c6b9c9;margin-top:14px}
+.foot{font:9px Arial,sans-serif;letter-spacing:2px;color:#9f9bb4;margin-top:26px}
+.in{animation:in .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(22px) rotate(-1deg) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas><div class="skyglow"></div>
+<main>
+ <div class="kicker">A midnight note</div>
+ <h1>HAPPY<br>NEW YEAR</h1>
+ <div class="year">✦ 2027 ✦</div>
+ <p class="intro">Di bawah langit malam pertama tahun ini, ada beberapa hal yang ingin aku sampaikan.</p>
+ <section class="paper in" id="paper">
+  <div class="label" id="label">01 · OPENING</div>
+  <h2 id="heading">Untuk kamu,</h2>
+  <p id="message">Tulis pesan pembuka di sini.\n\nSemua tulisan bisa kamu ubah nanti.</p>
+ </section>
+ <div class="nav"><button id="back" disabled>← BACK</button><button class="primary" id="next">NEXT →</button></div>
+ <div class="count" id="count">01 / 05</div>
+ <div class="foot">MADE WITH SINCERITY · 01.01.2027</div>
+</main>
+<script>
+// EDIT TEKS DI SINI SAJA. Jangan ubah bagian animasi di bawah.
+const pages=[
+ {label:"01 · OPENING",title:"Untuk kamu,",text:"Tulis pesan pembuka di sini.\n\nSemua tulisan bisa kamu ubah nanti."},
+ {label:"02 · NEW YEAR WISHES",title:"A little wish",text:"Tulis ucapan tahun baru di sini."},
+ {label:"03 · SOMETHING MEANINGFUL",title:"A special chapter",text:"Tulis hal yang ingin kamu ceritakan di sini."},
+ {label:"04 · FROM MY HEART",title:"One honest thing",text:"Tulis pesan confession kamu di sini."},
+ {label:"05 · ONE QUESTION",title:"So…",text:"Tulis pertanyaan terakhir kamu di sini. ♡"}
+];
+let page=0;
+const $=id=>document.getElementById(id);
+function show(){let p=pages[page];$("label").textContent=p.label;$("heading").textContent=p.title;$("message").textContent=p.text;$("paper").classList.remove("in");void $("paper").offsetWidth;$("paper").classList.add("in");$("back").disabled=page===0;$("next").textContent=page===pages.length-1?"RESTART ↻":"NEXT →";$("count").textContent=String(page+1).padStart(2,"0")+" / "+String(pages.length).padStart(2,"0")}
+$("next").onclick=()=>{page=page===pages.length-1?0:page+1;show()};
+$("back").onclick=()=>{if(page){page--;show()}};
+// Fireworks animation
+const c=$("fx"),ctx=c.getContext("2d");let W,H,dpr;
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;c.style.width=W+"px";c.style.height=H+"px";ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener("resize",resize);resize();
+const palette=["#ffd98a","#ff9fb8","#9edbff","#fff0c8","#c8b1ff","#ffb879"];let rockets=[],sparks=[],last=0;
+function launch(){rockets.push({x:W*(.08+Math.random()*.84),y:H+8,vx:(Math.random()-.5)*1.2,vy:-5-Math.random()*3,target:H*(.15+Math.random()*.38),color:palette[Math.floor(Math.random()*palette.length)]})}
+function burst(x,y,color){for(let i=0;i<72;i++){let a=i*Math.PI*2/72,s=1+Math.random()*3.2;sparks.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:55+Math.random()*35,max:90,color})}}
+function tick(t){ctx.clearRect(0,0,W,H);if(t-last>720){launch();last=t}
+for(let i=rockets.length-1;i>=0;i--){let r=rockets[i];r.x+=r.vx;r.y+=r.vy;r.vy+=.045;ctx.beginPath();ctx.arc(r.x,r.y,2,0,Math.PI*2);ctx.fillStyle=r.color;ctx.fill();if(r.y<r.target||r.vy>0){burst(r.x,r.y,r.color);rockets.splice(i,1)}}
+for(let i=sparks.length-1;i>=0;i--){let p=sparks[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.986;p.vy=p.vy*.986+.025;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,1.6,0,Math.PI*2);ctx.fill();if(p.life<=0)sparks.splice(i,1)}
+ctx.globalAlpha=1;requestAnimationFrame(tick)}requestAnimationFrame(tick);
+</script>
+</body></html>
